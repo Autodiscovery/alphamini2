@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ao System Dashboard — Autodiscovery</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">AO</div>
+      <div>
+        <h1>Ao Control Dashboard</h1>
+        <p class="subtitle">Autodiscovery Showroom Robot, AI Voice &amp; Night Guard</p>
+      </div>
+    </div>
+
+    <div class="topbar-pills" aria-label="System connection status">
+      <span class="pill" id="pillAdb">ADB: Checking...</span>
+      <span class="pill" id="pillHaru">Haru-4B: ...</span>
+      <span class="pill" id="pillLlm">LM Studio: ...</span>
+      <span class="pill" id="pillMode">Mode: ...</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="mode-quick" role="group" aria-label="Quick operating mode">
+        <button type="button" class="btn btn-sm btn-success" data-quick-mode="off">Day</button>
+        <button type="button" class="btn btn-sm btn-danger" data-quick-mode="on">Night Guard</button>
+        <button type="button" class="btn btn-sm" data-quick-mode="auto">Auto</button>
+      </div>
+      <div class="theme-picker">
+        <label for="themeSelect" class="sr-only">Color theme</label>
+        <select id="themeSelect" aria-label="Color theme">
+          <option value="system">Theme: System</option>
+          <option value="dark">Theme: Dark</option>
+          <option value="light">Theme: Light</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Dashboard sections" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Overview &amp; Camera</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="motion">Motion Control</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tasks">Tasks &amp; Q&amp;A</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">Settings &amp; Persona</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="kb">Knowledgebase</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="incidents">Night Guard Incidents</button>
+  </nav>
+
+  <main class="container">
+    <!-- OVERVIEW & CAMERA -->
+    <section id="tab-overview" class="tab-panel active" aria-label="Overview and Camera">
+      <div class="grid-overview">
+        <article class="card camera-card">
+          <div class="card-head">
+            <div>
+              <h2>Live Robot Camera</h2>
+              <p class="muted" id="camMeta">Waiting for frames from Ao...</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btnToggleStream">Start Live View</button>
+              <button type="button" class="btn" id="btnSnap">Snapshot</button>
+              <button type="button" class="btn btn-success" data-run-task="start_receptionist">Launch Receptionist</button>
+            </div>
+          </div>
+
+          <div class="camera-stage" id="cameraStage">
+            <img id="camImg" alt="Ao robot live camera feed">
+            <canvas id="camOverlay" aria-hidden="true"></canvas>
+            <div class="camera-placeholder" id="camPlaceholder">
+              <p><strong>No camera stream active</strong></p>
+              <p class="muted">Click <em>Start Live View</em> and ensure Receptionist mode is running on Ao to stream camera frames on demand.</p>
+            </div>
+          </div>
+          <div class="cam-footer">
+            <span id="camDetectionText" class="muted">Face: none | Motion: 0.000</span>
+            <span id="camViewersText" class="muted">Viewers: 0</span>
+          </div>
+        </article>
+
+        <div class="stack">
+          <article class="card">
+            <div class="card-head">
+              <h2>Robot Hardware &amp; Live State</h2>
+              <span class="badge" id="telemetryFreshBadge">ADB Only</span>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-labels">
+                <span>Battery</span>
+                <strong id="valBattery">--%</strong>
+              </div>
+              <progress id="batteryProgress" max="100" value="0">0%</progress>
+              <div class="muted small" id="valBatteryMeta">Power state unknown</div>
+            </div>
+
+            <dl class="kv-grid" id="robotKv">
+              <div><dt>ADB Target</dt><dd id="valSerial">--</dd></div>
+              <div><dt>Wi-Fi IP</dt><dd id="valIp">--</dd></div>
+              <div><dt>Posture</dt><dd id="valGesture">--</dd></div>
+              <div><dt>Active App</dt><dd id="valActivity" class="mono-sm">--</dd></div>
+              <div><dt>Neck / Head</dt><dd id="valNeckHead">--</dd></div>
+              <div><dt>Arms (R/L)</dt><dd id="valArms">--</dd></div>
+              <div><dt>Legs (5..10)</dt><dd id="valLegs" class="mono-sm">--</dd></div>
+              <div><dt>Activity State</dt><dd id="valRobotActivityState">--</dd></div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Server &amp; AI Engines</h2>
+              <button type="button" class="btn btn-sm" id="btnRefreshNow">Refresh</button>
+            </div>
+            <dl class="kv-grid">
+              <div><dt>Server Endpoint</dt><dd id="valServerUrl" class="mono-sm">--</dd></div>
+              <div><dt>Uptime</dt><dd id="valUptime">--</dd></div>
+              <div><dt>Voice Engine</dt><dd id="valVoiceEngine">--</dd></div>
+              <div><dt>Haru-4B Model</dt><dd id="valHaruModel">--</dd></div>
+              <div><dt>LM Studio</dt><dd id="valLmStudio" class="mono-sm">--</dd></div>
+              <div><dt>Ollama Fallback</dt><dd id="valOllama" class="mono-sm">--</dd></div>
+              <div><dt>KB Entries</dt><dd id="valKbCount">--</dd></div>
+              <div><dt>Idle Body / Legs</dt><dd id="valIdleFlags">--</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS & Q&A -->
+    <section id="tab-tasks" class="tab-panel" aria-label="Task Execution and Q&amp;A" hidden>
+      <div class="grid-two">
+        <article class="card">
+          <h2>Robot Task Execution</h2>
+          <p class="muted">Execute Ao modes, gestures, diagnostics, or server restarts directly over wireless ADB.</p>
+
+          <div class="task-group">
+            <h3>Modes &amp; Introductions</h3>
+            <div class="btn-wrap">
+              <button type="button" class="btn btn-success" data-run-task="start_receptionist">Start Receptionist &amp; Guard</button>
+              <button type="button" class="btn btn-danger" data-run-task="stop_receptionist">Stop &amp; Park Receptionist</button>
+              <button type="button" class="btn btn-primary" data-run-task="start_showroom">Start Showroom Greeter</button>
+              <button type="button" class="btn" data-run-task="stop_showroom">Stop Showroom Greeter</button>
+              <button type="button" class="btn" data-run-task="autodiscovery_intro">Autodiscovery Intro</button>
+            </div>
+          </div>
+
+          <div class="task-group">
+            <h3>Movements &amp; Diagnostics</h3>
+            <div class="btn-wrap">
+              <button type="button" class="btn" data-run-task="wave_lower">Lower Wave</button>
+              <button type="button" class="btn" data-run-task="wave_upper_right">Upper Wave (Right)</button>
+              <button type="button" class="btn" data-run-task="wave_upper_left">Upper Wave (Left)</button>
+              <button type="button" class="btn" data-run-task="idle_test">Run Natural Idle Cycle</button>
+              <button type="button" class="btn btn-danger" data-run-task="test_alert">Trigger Test Alert (5s)</button>
+              <button type="button" class="btn" data-run-task="restart_haru">Restart Haru-4B Daemon</button>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <h2>Ask Ao / Receptionist Q&amp;A</h2>
+          <form id="qaForm" class="stack-sm">
+            <label for="qaInput">Question</label>
+            <input id="qaInput" type="text" required placeholder="Ask about Autodiscovery, ESA TMNT, or Wantage pubs...">
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Ask Server (Web Audio)</button>
+              <button type="button" class="btn btn-success" id="btnAskRobot">Speak on Ao (Robot)</button>
+            </div>
+          </form>
+          <div id="qaResponseBox" class="qa-result" hidden>
+            <div class="muted small" id="qaMeta"></div>
+            <p id="qaAnswerText"></p>
+            <audio id="qaAudio" controls></audio>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Live Task Console</h2>
+              <p class="muted" id="activeTaskBanner">Idle — no task currently running.</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="btnCancelTask" disabled>Cancel</button>
+          </div>
+          <pre id="taskConsole" class="console" aria-live="off">Select a task to view output...</pre>
+
+          <h3 class="mt-md">Recent Task History</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Task</th><th>Status</th><th>Started</th><th>Exit</th></tr>
+              </thead>
+              <tbody id="taskHistoryBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SETTINGS & PERSONA -->
+    <section id="tab-settings" class="tab-panel" aria-label="System Settings and Persona" hidden>
+      <form id="settingsForm" class="grid-two">
+        <article class="card stack-sm">
+          <h2>Mode, Schedule &amp; Robot Behavior</h2>
+
+          <label for="cfgGuardMode">Guard Mode</label>
+          <select id="cfgGuardMode">
+            <option value="off">Day Receptionist (OFF)</option>
+            <option value="on">Night Guard (ON)</option>
+            <option value="auto">Scheduled Window (AUTO)</option>
+          </select>
+
+          <div class="row-2">
+            <div>
+              <label for="cfgStartTime">Night Start (HH:MM)</label>
+              <input id="cfgStartTime" type="text" pattern="[0-2]?[0-9]:[0-5][0-9]" required>
+            </div>
+            <div>
+              <label for="cfgEndTime">Night End (HH:MM)</label>
+              <input id="cfgEndTime" type="text" pattern="[0-2]?[0-9]:[0-5][0-9]" required>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="cfgCooldown">Alert Cooldown (sec)</label>
+              <input id="cfgCooldown" type="number" min="5" max="600" required>
+            </div>
+            <div>
+              <label for="cfgVideoSec">Record Video (sec)</label>
+              <input id="cfgVideoSec" type="number" min="3" max="60" required>
+            </div>
+          </div>
+
+          <label for="cfgAdbTarget">ADB Target Serial (or "auto")</label>
+          <input id="cfgAdbTarget" type="text" placeholder="auto or 192.168.8.142:5555">
+
+          <label for="cfgAdvertisedUrl">Server URL Reachable by Ao</label>
+          <input id="cfgAdvertisedUrl" type="url" placeholder="http://192.168.8.197:8765">
+
+          <label for="cfgCamFps">Live Camera Preview FPS (<span id="valCamFps">4</span> fps)</label>
+          <input id="cfgCamFps" type="range" min="1" max="6" step="1" value="4">
+
+          <label class="check-row" for="cfgIdleMotion">
+            <input id="cfgIdleMotion" type="checkbox" checked>
+            <span>Enable natural slow arm/waist idle motion</span>
+          </label>
+          <label class="check-row" for="cfgIdleLegs">
+            <input id="cfgIdleLegs" type="checkbox" checked>
+            <span>Include leg sway while standing (gated by posture check)</span>
+          </label>
+        </article>
+
+        <article class="card stack-sm">
+          <h2>AI, Voice &amp; Email Alerts</h2>
+
+          <div class="row-2">
+            <div>
+              <label for="cfgVoiceEngine">Primary Voice Engine</label>
+              <select id="cfgVoiceEngine">
+                <option value="haru-4b">Haru-4B Speech-to-Speech</option>
+                <option value="whisper_llm">Whisper + LLM + TTS</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgTtsVoice">Edge TTS Fallback Voice</label>
+              <input id="cfgTtsVoice" type="text">
+            </div>
+          </div>
+
+          <label for="cfgEopBias">Haru Endpoint Bias (<span id="valEopBias">0.5</span>)</label>
+          <input id="cfgEopBias" type="range" min="-1.0" max="1.5" step="0.1" value="0.5">
+
+          <div class="row-2">
+            <div>
+              <label for="cfgLlmModel">LM Studio Model</label>
+              <input id="cfgLlmModel" type="text">
+            </div>
+            <div>
+              <label for="cfgOllamaModel">Ollama Fallback Model</label>
+              <input id="cfgOllamaModel" type="text">
+            </div>
+          </div>
+
+          <hr class="divider">
+          <h3>Night Guard SMTP Email Alerts</h3>
+          <label class="check-row" for="cfgSmtpEnabled">
+            <input id="cfgSmtpEnabled" type="checkbox">
+            <span>Enable SMTP Email Sending</span>
+          </label>
+
+          <div class="row-2">
+            <div>
+              <label for="cfgSmtpHost">SMTP Host</label>
+              <input id="cfgSmtpHost" type="text">
+            </div>
+            <div>
+              <label for="cfgSmtpPort">SMTP Port</label>
+              <input id="cfgSmtpPort" type="number" min="1" max="65535">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="cfgSmtpUser">SMTP Username</label>
+              <input id="cfgSmtpUser" type="text" autocomplete="username">
+            </div>
+            <div>
+              <label for="cfgSmtpPass">SMTP Password</label>
+              <input id="cfgSmtpPass" type="password" placeholder="Leave blank to keep existing">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="cfgSmtpFrom">From Address</label>
+              <input id="cfgSmtpFrom" type="email">
+            </div>
+            <div>
+              <label for="cfgSmtpTo">To Addresses (comma-separated)</label>
+              <input id="cfgSmtpTo" type="text">
+            </div>
+          </div>
+
+          <label class="check-row" for="cfgSmtpTls">
+            <input id="cfgSmtpTls" type="checkbox">
+            <span>Use STARTTLS</span>
+          </label>
+
+          <div class="btn-row mt-sm">
+            <button type="submit" class="btn btn-primary">Save All Settings</button>
+          </div>
+        </article>
+      </form>
+
+      <article class="card mt-md stack-sm">
+        <div class="card-head">
+          <div>
+            <h2>Haru-4B Spoken Persona</h2>
+            <p class="muted">Governs Ao's direct voice-to-voice responses. Saving &amp; restarting Haru applies changes cleanly.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnSavePersona">Save Persona</button>
+            <button type="button" class="btn btn-primary" id="btnSaveRestartPersona">Save &amp; Restart Haru-4B</button>
+          </div>
+        </div>
+        <label for="personaText" class="sr-only">Haru-4B system persona</label>
+        <textarea id="personaText" rows="6"></textarea>
+      </article>
+    </section>
+
+    <!-- KNOWLEDGEBASE -->
+    <section id="tab-kb" class="tab-panel" aria-label="Knowledgebase Manager" hidden>
+      <div class="grid-two">
+        <article class="card stack-sm">
+          <div class="card-head">
+            <h2>Knowledgebase Entries (<span id="kbTotal">0</span>)</h2>
+            <label for="kbSearch" class="sr-only">Filter knowledgebase</label>
+            <input id="kbSearch" type="search" placeholder="Search entries...">
+          </div>
+          <div id="kbList" class="kb-list"></div>
+        </article>
+
+        <article class="card stack-sm">
+          <h2>Add or Edit KB Entry</h2>
+          <p class="muted">Click any existing entry on the left to load it for editing, or enter a new ID.</p>
+          <form id="kbForm" class="stack-sm">
+            <label for="kbId">Entry ID (slug)</label>
+            <input id="kbId" type="text" required placeholder="e.g. showroom_hours">
+
+            <label for="kbTitle">Title</label>
+            <input id="kbTitle" type="text" required placeholder="Showroom Opening Hours">
+
+            <label for="kbKeywords">Keywords (comma-separated)</label>
+            <input id="kbKeywords" type="text" required placeholder="hours, open, visit, showroom">
+
+            <label for="kbAnswer">Spoken Answer</label>
+            <textarea id="kbAnswer" rows="5" required placeholder="Concise spoken sentences suitable for Ao..."></textarea>
+
+            <div class="row-2">
+              <div>
+                <label for="kbGesture">Gesture</label>
+                <select id="kbGesture">
+                  <option value="nod">nod</option>
+                  <option value="wave">wave</option>
+                  <option value="scan">scan</option>
+                </select>
+              </div>
+              <div>
+                <label for="kbExpr">Expression</label>
+                <input id="kbExpr" type="text" value="emo_007">
+              </div>
+            </div>
+
+            <div class="btn-row mt-sm">
+              <button type="submit" class="btn btn-primary">Save KB Entry</button>
+              <button type="button" class="btn" id="btnKbClear">Clear Form</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- MOTION CONTROL -->
+    <section id="tab-motion" class="tab-panel" aria-label="Motion Control" hidden>
+      <div class="grid-two">
+        <article class="card stack-sm">
+          <div class="card-head">
+            <div>
+              <h2>Dynamic Choreographed Motions</h2>
+              <p class="muted" id="motionStatusText">Select a choreography to execute smoothly on Ao.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-danger btn-sm" id="btnStopMotion">Park Neutral</button>
+            </div>
+          </div>
+
+          <div class="btn-wrap">
+            <button type="button" class="btn btn-sm" data-run-task="wave_lower">Quick Lower Wave</button>
+            <button type="button" class="btn btn-sm" data-run-task="wave_upper_right">Quick Upper Wave (R)</button>
+            <button type="button" class="btn btn-sm" data-run-task="wave_upper_left">Quick Upper Wave (L)</button>
+          </div>
+
+          <div id="motionGrid" class="motion-grid"></div>
+
+          <h3 class="mt-sm">Motion Execution Output</h3>
+          <pre id="motionLogConsole" class="console console-sm" aria-live="off">Ready for motion commands...</pre>
+        </article>
+
+        <article class="card stack-sm">
+          <div class="card-head">
+            <div>
+              <h2>Upper-Body Pose, Eyes &amp; Chest LED</h2>
+              <p class="muted">Live curved positioning for upper joints (legs remain safely standing).</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnSyncPose">Sync Telemetry</button>
+          </div>
+
+          <form id="poseForm" class="stack-sm">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="poseNeck">Neck Yaw (13)</label>
+                <span class="mono-sm" id="valPoseNeck">120°</span>
+              </div>
+              <input id="poseNeck" type="range" min="75" max="165" value="120">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="poseHead">Head Pitch (11)</label>
+                <span class="mono-sm" id="valPoseHead">120°</span>
+              </div>
+              <input id="poseHead" type="range" min="112" max="128" value="120">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="poseWaist">Waist Yaw (14)</label>
+                <span class="mono-sm" id="valPoseWaist">120°</span>
+              </div>
+              <input id="poseWaist" type="range" min="85" max="155" value="120">
+            </div>
+
+            <div class="row-2">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="poseRShoulder">Right Shoulder (1)</label>
+                  <span class="mono-sm" id="valPoseRShoulder">150°</span>
+                </div>
+                <input id="poseRShoulder" type="range" min="30" max="210" value="150">
+              </div>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="poseRArm">Right Elbow (2)</label>
+                  <span class="mono-sm" id="valPoseRArm">120°</span>
+                </div>
+                <input id="poseRArm" type="range" min="75" max="165" value="120">
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="poseLShoulder">Left Shoulder (3)</label>
+                  <span class="mono-sm" id="valPoseLShoulder">90°</span>
+                </div>
+                <input id="poseLShoulder" type="range" min="30" max="210" value="90">
+              </div>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="poseLArm">Left Elbow (4)</label>
+                  <span class="mono-sm" id="valPoseLArm">120°</span>
+                </div>
+                <input id="poseLArm" type="range" min="75" max="165" value="120">
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="poseDuration">Transition Duration</label>
+                <span class="mono-sm" id="valPoseDuration">1400 ms</span>
+              </div>
+              <input id="poseDuration" type="range" min="700" max="3500" step="100" value="1400">
+            </div>
+
+            <div class="row-2">
+              <div>
+                <label for="poseExpression">Eye Expression</label>
+                <select id="poseExpression">
+                  <option value="">Keep Current</option>
+                </select>
+              </div>
+              <div>
+                <label for="poseLedColor">Chest LED Color</label>
+                <div class="color-row">
+                  <input id="poseLedColor" type="color" value="#0284c7">
+                  <label class="check-row" for="poseApplyLed">
+                    <input id="poseApplyLed" type="checkbox" checked>
+                    <span>Set LED</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row mt-sm">
+              <button type="submit" class="btn btn-primary">Apply Pose</button>
+              <button type="button" class="btn" id="btnResetPose">Reset to Neutral</button>
+            </div>
+          </form>
+
+          <p class="muted small">
+            Safety note: Leg-involving choreographies automatically verify standing posture (<code>STAND</code>) and neutral leg bounds (<code>105..135°</code>) before moving legs.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NIGHT GUARD INCIDENTS -->
+    <section id="tab-incidents" class="tab-panel" aria-label="Night Guard Incidents" hidden>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Night Guard Security Incidents</h2>
+            <p class="muted">Snapshots, email alert records (<code>.eml</code>), and recorded security clips from Ao.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" data-run-task="test_alert">Trigger Test Alert (5s)</button>
+            <button type="button" class="btn" id="btnReloadIncidents">Refresh Incidents</button>
+          </div>
+        </div>
+        <div id="incidentsGrid" class="incidents-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toastRegion" class="toast-region" role="region" aria-label="Notifications"></div>
+  <div id="srLive" class="sr-only" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

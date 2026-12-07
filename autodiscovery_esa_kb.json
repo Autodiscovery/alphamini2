@@ -1,0 +1,160 @@
+{
+  "version": "1.0",
+  "language": "en",
+  "organization": "Autodiscovery",
+  "entries": [
+    {
+      "id": "intro_greeting",
+      "title": "Welcome Greeting",
+      "keywords": ["hello", "hi", "welcome", "greeting", "introduce", "who are you", "name"],
+      "answer": "Hello! I am Ao, welcoming you on behalf of Autodiscovery. It is wonderful to meet you today.",
+      "audioFile": "intro_greeting.mp3",
+      "expression": "emo_007",
+      "gesture": "wave"
+    },
+    {
+      "id": "intro_autodiscovery",
+      "title": "About Autodiscovery",
+      "keywords": ["autodiscovery", "company", "about", "who is autodiscovery", "what do you do", "integrator", "oxfordshire"],
+      "answer": "Autodiscovery is a UK robotics system integrator based in Wantage, Oxfordshire, near the Harwell Campus. We specialize in mobile robot platforms, field robotics integration, open-source autonomy software, cybersecurity auditing, and on-site deployment.",
+      "audioFile": "intro_autodiscovery.mp3",
+      "expression": "emo_007",
+      "gesture": "scan"
+    },
+    {
+      "id": "intro_esa",
+      "title": "ESA Harwell AI Hub & TMNT Project",
+      "keywords": ["esa", "european space agency", "harwell", "ai hub", "tmnt", "space", "project", "oxford", "ori"],
+      "answer": "Through the European Space Agency AI Hub at Harwell Campus, Autodiscovery is collaborating with ESA and the Oxford Robotics Institute on the Threat Monitoring Networked Team, or TMNT project, uniting four robotic dogs and a scouting drone via edge AI, 5G, and satellite links.",
+      "audioFile": "intro_esa.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "intro_closing",
+      "title": "Intro Closing",
+      "keywords": ["bye", "goodbye", "thanks", "thank you", "closing"],
+      "answer": "I can answer your questions about Autodiscovery's robots, system integration services, and our ESA collaborative autonomy project. Feel free to ask!",
+      "audioFile": "intro_closing.mp3",
+      "expression": "emo_007",
+      "gesture": "wave"
+    },
+    {
+      "id": "platforms_partners",
+      "title": "Robot Platforms & Partners",
+      "keywords": ["unitree", "agilex", "quadruped", "robot dog", "humanoid", "h1", "g1", "ugv", "platforms", "hardware", "robots", "brands"],
+      "answer": "Autodiscovery is an official UK distributor and integrator for Unitree Robotics quadrupeds and humanoids such as the H1 and G1, as well as AgileX Robotics mobile UGVs, paired with custom autonomy stacks and full-source software control.",
+      "audioFile": "platforms_partners.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "sectors_services",
+      "title": "Sectors & Engineering Services",
+      "keywords": ["services", "sectors", "industries", "agriculture", "logistics", "nuclear", "research", "cybersecurity", "integration", "support"],
+      "answer": "Autodiscovery serves agriculture, logistics, security, research, nuclear energy, and space analogue programmes, providing custom system integration, auditable open-source robotics software, cybersecurity auditing, and field deployment support.",
+      "audioFile": "sectors_services.mp3",
+      "expression": "emo_007",
+      "gesture": "scan"
+    },
+    {
+      "id": "esa_tmnt_team",
+      "title": "ESA TMNT Multi-Robot Team",
+      "keywords": ["team", "four", "dogs", "quadrupeds", "drone", "scouting", "tmnt", "threat monitoring", "multi-robot", "swarm"],
+      "answer": "In the ESA-funded TMNT project, four quadruped robotic dogs and an aerial scouting drone operate as a coordinated autonomous team, sharing real-time 3D mapping and situational awareness across complex sites.",
+      "audioFile": "esa_tmnt_team.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "esa_comms_ai",
+      "title": "ESA Edge AI & Non-Terrestrial Networks",
+      "keywords": ["5g", "6g", "satellite", "ntn", "non-terrestrial", "network", "connectivity", "edge ai", "navigation", "mapping", "open source", "architecture"],
+      "answer": "The ESA TMNT architecture combines onboard edge AI, autonomous navigation, and collaborative mapping with terrestrial 5G and 6G plus satellite Non-Terrestrial Networks, built on an auditable UK-developed open-source software framework.",
+      "audioFile": "esa_comms_ai.mp3",
+      "expression": "emo_007",
+      "gesture": "scan"
+    },
+    {
+      "id": "esa_applications",
+      "title": "ESA Project Applications & Partners",
+      "keywords": ["applications", "use cases", "airports", "data centres", "power plants", "disaster", "luna", "corps security", "johnson controls", "infrastructure", "security"],
+      "answer": "These autonomous robot teams target critical infrastructure monitoring such as airports, data centres, and power plants, hazardous disaster response, and space analogue testing like ESA's LUNA facility, with commercial interest from security partners including Corps Security and Johnson Controls.",
+      "audioFile": "esa_applications.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "contact_location",
+      "title": "Location & Website",
+      "keywords": ["where", "location", "address", "contact", "website", "url", "visit", "office", "uk"],
+      "answer": "Autodiscovery is based in Wantage, Oxfordshire, right beside the Harwell Science and Innovation Campus. You can find more details online at autodiscovery.co.uk.",
+      "audioFile": "contact_location.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "wantage_overview",
+      "title": "About Wantage & History",
+      "keywords": ["wantage", "history", "king alfred", "alfred the great", "betjeman", "lester piggott", "market place", "population", "berkshire", "vale of white horse"],
+      "answer": "Wantage is a historic market town in the Vale of White Horse in Oxfordshire, England, best known as the 849 AD birthplace of King Alfred the Great, whose 1877 statue by Count Gleichen stands in the Market Place. It moved from Berkshire to Oxfordshire in 1974, has a population of 13,106 from the 2021 census, and has notable ties to poet Sir John Betjeman and jockey Lester Piggott.",
+      "audioFile": "wantage_overview.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "wantage_culture_shops",
+      "title": "Wantage Culture, Markets & Shops",
+      "keywords": ["things to do", "culture", "beacon", "museum", "vale and downland", "church", "st peter", "markets", "shops", "bookshop", "wild wicket", "regent"],
+      "answer": "In Wantage you can catch live music, film, or theatre at The Beacon, explore local history at the Vale and Downland Museum, or visit the 13th-century Church of St Peter and St Paul. The Market Place hosts regular market stalls alongside independent shops such as Wantage Bookshop, Wild Wicket Sports, and Regent Furniture and Books.",
+      "audioFile": "wantage_culture_shops.mp3",
+      "expression": "emo_007",
+      "gesture": "scan"
+    },
+    {
+      "id": "wantage_walks",
+      "title": "Wantage Walks & Nature Trails",
+      "keywords": ["walk", "walks", "trail", "trails", "ridgeway", "letcombe brook", "betjeman trail", "dudley iles", "outdoors", "nature"],
+      "answer": "Popular outdoor walks around Wantage include heading up onto The Ridgeway National Trail, strolling alongside Letcombe Brook, or following local routes such as the Betjeman Trail and the Dudley Iles Nature Trail.",
+      "audioFile": "wantage_walks.mp3",
+      "expression": "emo_007",
+      "gesture": "scan"
+    },
+    {
+      "id": "wantage_transport",
+      "title": "Getting Around Wantage",
+      "keywords": ["roads", "transport", "rail", "train", "station", "didcot", "bus", "a338", "a417", "a34", "getting around", "directions to wantage"],
+      "answer": "Wantage connects by road via the A338, A417, B4507, and B4494 with links toward the A34. The town does not have its own railway station, so rail travellers use nearby Didcot Parkway and local bus routes into Wantage.",
+      "audioFile": "wantage_transport.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "wantage_pubs_count",
+      "title": "Pubs in Wantage",
+      "keywords": ["pub", "pubs", "how many pubs", "bars", "drink", "ale", "beer", "bear hotel", "bell inn", "king alfred", "swan", "cellar bar", "kings arms", "shoulder of mutton", "blue boar", "royal oak", "lamb inn", "lord nelson"],
+      "answer": "Wantage town has 11 active pubs and bars: The Bear Hotel, The Bell Inn, King Alfred's Head, The Swan, and The Cellar Bar on the Market Place; The Kings Arms and The Shoulder of Mutton on Wallingford Street; The Blue Boar and The Royal Oak Inn on Newbury Street; The Lamb Inn on Mill Street; and the Lord Nelson on Charlton Road.",
+      "audioFile": "wantage_pubs_count.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    },
+    {
+      "id": "wantage_pubs_directions",
+      "title": "How to Get to Wantage Pubs",
+      "keywords": ["get to the pubs", "find the pubs", "directions to pubs", "pub directions", "where are the pubs", "walk to pubs", "wallingford street", "newbury street", "mill street", "charlton road"],
+      "answer": "Nearly all of Wantage's pubs are within a 5-minute walk of the Market Place, OX12 8AB: The Bear Hotel, Bell Inn, King Alfred's Head, Swan, and Cellar Bar sit right on the Market Place; walk east onto Wallingford Street for The Kings Arms and Shoulder of Mutton; head southeast down Newbury Street for The Blue Boar and Royal Oak Inn; walk west along Mill Street for the 17th-century Lamb Inn; or head east along Charlton Road for the Lord Nelson.",
+      "audioFile": "wantage_pubs_directions.mp3",
+      "expression": "emo_007",
+      "gesture": "scan"
+    },
+    {
+      "id": "fallback",
+      "title": "Fallback Help",
+      "keywords": [],
+      "answer": "I am sorry, I did not catch a matching topic. You can ask me about Autodiscovery, our Unitree and AgileX robots, the ESA TMNT project at Harwell, or Wantage's history, trails, and 11 local pubs.",
+      "audioFile": "fallback.mp3",
+      "expression": "emo_007",
+      "gesture": "nod"
+    }
+  ]
+}

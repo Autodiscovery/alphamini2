@@ -1,0 +1,24 @@
+# Python / Server runtime & downloaded models
+receptionist_server/.venv/
+receptionist_server/speech_bin/
+receptionist_server/audio_cache/
+receptionist_server/alerts/
+receptionist_server/haru.log
+__pycache__/
+*.py[cod]
+
+# Android Studio / Gradle build outputs & local SDK paths
+mini_libs_robot_third_sdk/.gradle/
+mini_libs_robot_third_sdk/build/
+mini_libs_robot_third_sdk/*/build/
+mini_libs_robot_third_sdk/local.properties
+
+# IDE & OS clutter
+.vscode/
+.idea/
+*.iml
+
+# Large vendor archives & internal background/certification bundles
+mini_libs_robot_third_sdk v1.0.6.zip
+CE Certificates and Transportation Certification/
+background/

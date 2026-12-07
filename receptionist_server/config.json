@@ -1,0 +1,39 @@
+{
+  "host": "0.0.0.0",
+  "port": 8765,
+  "voice_engine": "haru-4b",
+  "haru_url": "http://127.0.0.1:8766",
+  "haru_model": "haru-4b:q8_0",
+  "haru_language": "en",
+  "haru_eop_bias": 0.5,
+  "llm_base_url": "http://127.0.0.1:1234/v1",
+  "llm_api_key": "lm-studio",
+  "llm_model": "auto",
+  "ollama_fallback_url": "http://127.0.0.1:11434/v1",
+  "ollama_fallback_model": "gemma4:e4b",
+  "knowledgebase_path": "/home/robot/AIphamini2 /autodiscovery_esa_kb.json",
+  "asr_model": "base.en",
+  "tts_voice": "en-US-AvaNeural",
+  "guard_mode": "off",
+  "guard_start_time": "20:00",
+  "guard_end_time": "07:00",
+  "alert_cooldown_sec": 60,
+  "record_video_sec": 15,
+  "robot": {
+    "adb_target": "auto",
+    "idle_motion_enabled": true,
+    "idle_legs_enabled": true,
+    "camera_preview_fps": 4,
+    "server_advertised_url": "http://192.168.8.197:8765"
+  },
+  "smtp": {
+    "enabled": false,
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "use_tls": true,
+    "username": "",
+    "password": "",
+    "from_addr": "",
+    "to_addrs": []
+  }
+}
